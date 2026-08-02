@@ -1,0 +1,47 @@
+# Conference execution parameters.
+# [A] = research assumption to be tested by sensitivity analysis.
+# [D] = directly derived from the retained spatial input data.
+
+geo:
+  travel_mode: haversine_adjusted       # [A] Replace matrix path when a real walking-time matrix is available.
+  walk_time_matrix_path: null           # Optional CSV; see README for the exact contract.
+  walk_speed_kmh: 4.0                   # [A] Pedestrian-speed assumption.
+  detour_factor: 1.30                   # [A] Route-detour correction while no walking matrix is supplied.
+
+demand:
+  weekly_purchase_propensity: 0.55      # [A] Main demand-intensity sensitivity parameter.
+  daytime_multiplier:                   # [D] 250m daytime living-population input already reflects daytime exposure.
+    송파구: 1.0
+    중구: 1.0
+    중랑구: 1.0
+
+supply:
+  daily_supply_per_pharmacy: 250        # [A] Scenario supply per pharmacy per day.
+
+operations:
+  n_servers_per_pharmacy: 1             # [A] One shared service channel in the base case.
+  general_customer_rate_per_hour: 1.0   # [A] Background pharmacy traffic.
+
+info:
+  app_adoption_rate: 0.60               # [A] Sensitivity target.
+  info_staleness_min: 5.0               # [A] Information-delay sensitivity target.
+  max_reroutes: 2                       # [A]
+  reroute_patience_min: 25.0            # [A]
+
+coverage:
+  coverage_walk_minutes: 12.5           # [A] Professor feedback: 10-15 minute interpretable threshold.
+
+metrics:
+  stockout_cutoff_min: 300.0            # [A] 14:00; probability that a pharmacy-day stocks out by this time.
+
+cost:
+  cost_per_unmet: 2500.0                # [A] Scenario cost only; not an observed accounting value.
+  cost_per_wasted_trip: 1200.0          # [A] Scenario cost only.
+  cost_per_wait_minute: 160.0           # [A] Scenario cost only.
+  app_weekly_fixed_cost: 1900000.0      # [A] Scenario cost only.
+
+run:
+  seed: 42
+  n_replications: 30
+  demand_scale: 0.10                    # Queue metrics need scale=1.0 or a rank-preservation check.
+  zone_level: official_250m_grid        # [D] No synthetic demand grid is created.

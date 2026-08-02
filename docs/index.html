@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="실시간 재고정보 공개 참여율과 약국 배치가 공공물자 구매성과에 미치는 영향을 탐색하는 공간 시뮬레이션">
+  <title>MATRIX | 공공물자 약국 네트워크 시뮬레이션</title>
+  <style>
+    :root {
+      --navy: #06264d;
+      --blue: #1f5faa;
+      --red: #c73543;
+      --teal: #14857a;
+      --ink: #172033;
+      --muted: #65738a;
+      --line: #d8dee8;
+      --surface: #ffffff;
+      --soft: #f4f6f9;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
+    }
+    header {
+      display: grid;
+      grid-template-columns: minmax(300px, 1fr) auto auto;
+      align-items: center;
+      gap: 24px;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .identity { min-width: 0; }
+    .eyebrow {
+      margin: 0 0 3px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 21px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(128px, 1fr));
+      gap: 4px;
+      padding: 4px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    button, a.action {
+      min-height: 40px;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0;
+      cursor: pointer;
+    }
+    .tab {
+      padding: 8px 15px;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+    }
+    .tab[aria-selected="true"] {
+      color: white;
+      background: var(--navy);
+    }
+    .actions { display: flex; gap: 7px; }
+    a.action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      color: var(--navy);
+      background: white;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    a.action.primary { color: white; background: var(--blue); border-color: var(--blue); }
+    button:focus-visible, a:focus-visible { outline: 3px solid rgba(31, 95, 170, .3); outline-offset: 2px; }
+    main { min-height: 0; padding: 10px; }
+    .viewer {
+      width: 100%;
+      height: 100%;
+      min-height: 600px;
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: white; }
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 38px;
+      padding: 8px 24px;
+      color: var(--muted);
+      background: white;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    footer strong { color: var(--teal); }
+    @media (max-width: 900px) {
+      header { grid-template-columns: 1fr auto; gap: 12px; padding: 12px 14px; }
+      .tabs { grid-column: 1 / -1; grid-row: 2; }
+      h1 { font-size: 18px; }
+      .subtitle { display: none; }
+      main { padding: 6px; }
+      .viewer { min-height: 640px; }
+      footer { padding: 8px 12px; }
+      footer span:last-child { display: none; }
+    }
+    @media (max-width: 520px) {
+      header { grid-template-columns: 1fr; }
+      .actions { position: absolute; top: 10px; right: 10px; }
+      a.action:not(.primary) { display: none; }
+      .identity { padding-right: 86px; }
+      .tabs { grid-template-columns: 1fr 1fr; }
+      .tab { padding: 8px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="identity">
+      <p class="eyebrow">TEAM AEGUK · MATRIX SIMULATION</p>
+      <h1>공공물자 재고정보 공개와 약국 배치</h1>
+      <p class="subtitle">마스크 배급 대표 사례 · 송파구 실제 약국 416곳 · 공식 생활인구 수요지 527곳 · DES 30회 복제실험</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="시뮬레이션 화면">
+      <button class="tab" id="layout-tab" role="tab" aria-selected="true" data-view="layout">약국 배치 비교</button>
+      <button class="tab" id="movement-tab" role="tab" aria-selected="false" data-view="movement">고객 이동 재생</button>
+    </nav>
+    <div class="actions">
+      <a class="action" href="https://github.com/KTH19991213/matrix-public-supply-simulation" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="action primary" id="open-direct" href="interactive_map.html" target="_blank" rel="noreferrer">새 탭</a>
+    </div>
+  </header>
+  <main>
+    <section class="viewer" aria-label="시뮬레이션 대시보드">
+      <iframe id="dashboard" src="interactive_map.html" title="약국 배치 비교 대시보드" allow="fullscreen"></iframe>
+    </section>
+  </main>
+  <footer>
+    <span><strong>해석 범위</strong> 현재 수치는 마스크 대표 시나리오이며 다른 공공물자는 품목별 재보정이 필요합니다.</span>
+    <span>배경지도 © OpenStreetMap contributors · 분석 TEAM 애국</span>
+  </footer>
+  <script>
+    const views = {
+      layout: {
+        src: 'interactive_map.html',
+        title: '약국 배치 비교 대시보드'
+      },
+      movement: {
+        src: 'storyboard/storyboard.html',
+        title: '고객 이동 재생 대시보드'
+      }
+    };
+    const frame = document.getElementById('dashboard');
+    const direct = document.getElementById('open-direct');
+    const tabs = [...document.querySelectorAll('.tab')];
+
+    function showView(name, updateHash = true) {
+      const selected = views[name] ? name : 'layout';
+      const view = views[selected];
+      frame.src = view.src;
+      frame.title = view.title;
+      direct.href = view.src;
+      tabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.view === selected)));
+      if (updateHash) history.replaceState(null, '', `#${selected}`);
+    }
+
+    tabs.forEach(tab => tab.addEventListener('click', () => showView(tab.dataset.view)));
+    showView(location.hash.slice(1) || 'layout', false);
+  </script>
+</body>
+</html>

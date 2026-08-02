@@ -1,0 +1,73 @@
+{
+  "status": "authoritative",
+  "components": [
+    "C:\\Users\\matth\\Desktop\\매트릭스\\2026 여름방학 컨퍼런스\\conference_submission\\results\\stockout_cutoff_baseline_30\\real_sweep_20260731_004622",
+    "C:\\Users\\matth\\Desktop\\매트릭스\\2026 여름방학 컨퍼런스\\conference_submission\\results\\final_components_20260731\\rate25\\real_sweep_20260731_112011",
+    "C:\\Users\\matth\\Desktop\\매트릭스\\2026 여름방학 컨퍼런스\\conference_submission\\results\\stockout_cutoff_random_30\\real_sweep_20260731_004445",
+    "C:\\Users\\matth\\Desktop\\매트릭스\\2026 여름방학 컨퍼런스\\conference_submission\\results\\stockout_cutoff_pmedian_30\\real_sweep_20260731_003916",
+    "C:\\Users\\matth\\Desktop\\매트릭스\\2026 여름방학 컨퍼런스\\conference_submission\\results\\real_sweep_20260731_001218",
+    "C:\\Users\\matth\\Desktop\\매트릭스\\2026 여름방학 컨퍼런스\\conference_submission\\results\\final_components_20260731\\rate75\\real_sweep_20260731_112011",
+    "C:\\Users\\matth\\Desktop\\매트릭스\\2026 여름방학 컨퍼런스\\conference_submission\\results\\final_components_20260731\\rate100\\real_sweep_20260731_112011"
+  ],
+  "config": {
+    "day_duration_min": 480,
+    "n_weekdays": 5,
+    "n_weekend_days": 2,
+    "daily_supply_per_pharmacy": 250,
+    "masks_per_person": 2,
+    "n_servers_per_pharmacy": 1,
+    "mask_service_min": 1.0,
+    "mask_service_max": 2.0,
+    "general_service_min": 5.0,
+    "general_service_max": 15.0,
+    "general_customer_rate_per_hour": 1.0,
+    "weekly_purchase_propensity": 0.55,
+    "demand_scale": 0.1,
+    "app_adoption_rate": 0.6,
+    "info_staleness_min": 5.0,
+    "max_reroutes": 2,
+    "reroute_patience_min": 25.0,
+    "weekend_carryover_fraction": 0.5,
+    "detour_factor": 1.3,
+    "walk_speed_kmh": 4.0,
+    "travel_mode": "haversine_adjusted",
+    "walk_time_matrix_path": null,
+    "coverage_walk_minutes": 12.5,
+    "stockout_cutoff_min": 300.0,
+    "candidate_pharmacies": 12,
+    "district_demand_multipliers": {
+      "송파구": 1.0,
+      "중구": 1.0,
+      "중랑구": 1.0
+    },
+    "seed": 42,
+    "n_replications": 30,
+    "cost_per_unmet": 2500.0,
+    "cost_per_wasted_trip": 1200.0,
+    "cost_per_wait_minute": 160.0,
+    "app_weekly_fixed_cost": 1900000.0
+  },
+  "input_provenance": {
+    "pharmacies": {
+      "source": "HIRA 전국 병의원 및 약국 현황 2026.6",
+      "workbook": "C:\\Users\\matth\\Desktop\\매트릭스\\2026 여름방학 컨퍼런스\\전국 병의원 및 약국 현황\\2.약국정보서비스(2026.6.).xlsx",
+      "sha256": "65b2b1e7f65bf1efaf20c826bc1fb03cc24b65b359f4b5b51e1a234b334505a4",
+      "coordinate_field": "좌표(X), 좌표(Y) supplied by HIRA",
+      "records": 809
+    },
+    "transit_reference": {
+      "source": "HIRA 의료기관별상세정보서비스_04_교통정보 2026.6",
+      "purpose": "supplementary audit only; not used as a walking-time proxy",
+      "records": 20,
+      "pharmacies_with_notes": 12
+    },
+    "demand_zones": {
+      "source": "서울특별시 250m 격자 경계 + 250m 격자 생활인구(내국인) 2026-07-23",
+      "coordinate_method": "official 250 m grid-cell bbox center transformed to WGS84; no synthetic grid is created",
+      "population_method": "09:00-18:00 mean living population per official 250m grid",
+      "records": 981
+    }
+  },
+  "travel_source": "haversine_adjusted",
+  "scenario_replications": 30
+}

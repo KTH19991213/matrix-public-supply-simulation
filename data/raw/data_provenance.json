@@ -1,0 +1,21 @@
+{
+  "pharmacies": {
+    "source": "HIRA 전국 병의원 및 약국 현황 2026.6",
+    "workbook": "C:\\Users\\matth\\Desktop\\매트릭스\\2026 여름방학 컨퍼런스\\전국 병의원 및 약국 현황\\2.약국정보서비스(2026.6.).xlsx",
+    "sha256": "65b2b1e7f65bf1efaf20c826bc1fb03cc24b65b359f4b5b51e1a234b334505a4",
+    "coordinate_field": "좌표(X), 좌표(Y) supplied by HIRA",
+    "records": 809
+  },
+  "transit_reference": {
+    "source": "HIRA 의료기관별상세정보서비스_04_교통정보 2026.6",
+    "purpose": "supplementary audit only; not used as a walking-time proxy",
+    "records": 20,
+    "pharmacies_with_notes": 12
+  },
+  "demand_zones": {
+    "source": "서울특별시 250m 격자 경계 + 250m 격자 생활인구(내국인) 2026-07-23",
+    "coordinate_method": "official 250 m grid-cell bbox center transformed to WGS84; no synthetic grid is created",
+    "population_method": "09:00-18:00 mean living population per official 250m grid",
+    "records": 981
+  }
+}

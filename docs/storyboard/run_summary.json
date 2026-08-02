@@ -1,0 +1,25 @@
+{
+  "metric": {
+    "success_rate": 0.5848300298970214,
+    "mean_wait_min": 1.2097051581092515,
+    "mean_travel_min": 8.794609365646963,
+    "wasted_trips_per_request": 1.3714095891927804,
+    "stockout_pharmacy_days": 1988,
+    "stockout_before_cutoff_probability": 0.49347527472527475,
+    "mean_utilization": 0.19495602654370714,
+    "sales_gini": 0.20880072763498236,
+    "total_cost": 140175995.26982763,
+    "requests": 45155,
+    "successes": 26408,
+    "failures": 18747
+  },
+  "travel_source": "haversine_adjusted",
+  "rule": "random",
+  "rule_label": "무작위",
+  "participation_rate": 0.5,
+  "participant_count": 208,
+  "daily_supply": 250,
+  "masks_per_person": 2,
+  "max_reroutes": 2,
+  "info_staleness_min": 5.0
+}
